@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProfiloCraft — AI-Powered Student Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;--bg2:#111119;--bg3:#17171f;--bg4:#1e1e28;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#eeedf8;--muted:#7a7990;--muted2:#5a5870;
+  --accent:#7c6fef;--accent2:#a897f5;--accent-bg:rgba(124,111,239,0.1);
+  --green:#34d399;--amber:#fbbf24;--pink:#f472b6;--cyan:#22d3ee;--red:#f87171;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;line-height:1.2}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;background:rgba(9,9,15,0.9);backdrop-filter:blur(20px);border-bottom:.5px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent2)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.88rem;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none}
+.nav-cta:hover{background:var(--accent2);transform:scale(1.03)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9rem 1.5rem 5rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(124,111,239,.1) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(124,111,239,.1);border:.5px solid rgba(124,111,239,.3);color:var(--accent2);font-size:.78rem;font-weight:500;padding:.35rem 1rem;border-radius:999px;margin-bottom:1.75rem;letter-spacing:.03em}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulseAnim 2s infinite}
+@keyframes pulseAnim{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em;max-width:860px;margin-bottom:1.25rem}
+.grad{background:linear-gradient(135deg,var(--accent2) 0%,var(--pink) 60%,var(--amber) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:540px;margin:0 auto 2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#fff;border:none;padding:.85rem 2rem;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-p:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,111,239,.3)}
+.btn-g{background:transparent;color:var(--text);border:.5px solid var(--border2);padding:.85rem 2rem;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:1rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-g:hover{border-color:var(--accent);color:var(--accent2)}
+.hero-pills{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+.pill{background:var(--bg2);border:.5px solid var(--border);border-radius:999px;padding:.35rem .9rem;font-size:.8rem;color:var(--muted)}
+.pill span{color:var(--text);font-weight:500}
+
+/* SECTION WRAPPER */
+.sec{max-width:1100px;margin:0 auto;padding:5rem 1.5rem}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem}
+.sec-title{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:700;margin-bottom:.9rem}
+.sec-sub{color:var(--muted);font-size:1rem;max-width:520px}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.5rem 0 2rem}
+.cat-tab{background:var(--bg2);border:.5px solid var(--border);color:var(--muted);padding:.45rem 1.1rem;border-radius:999px;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.cat-tab:hover{border-color:var(--border2);color:var(--text)}
+.cat-tab.active{background:var(--accent-bg);border-color:rgba(124,111,239,.4);color:var(--accent2);font-weight:500}
+
+/* SERVICE CARDS GRID */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.svc-card{background:var(--bg2);border:.5px solid var(--border);border-radius:18px;padding:1.5rem;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;gap:1rem}
+.svc-card:hover{border-color:rgba(124,111,239,.35);transform:translateY(-3px)}
+.svc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.svc-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.svc-badges{display:flex;gap:.4rem;flex-wrap:wrap}
+.svc-badge{font-size:.7rem;font-weight:600;padding:.18rem .6rem;border-radius:999px;letter-spacing:.04em}
+.badge-new{background:rgba(52,211,153,.12);color:var(--green);border:.5px solid rgba(52,211,153,.25)}
+.badge-hot{background:rgba(251,191,36,.12);color:var(--amber);border:.5px solid rgba(251,191,36,.25)}
+.badge-ai{background:rgba(124,111,239,.12);color:var(--accent2);border:.5px solid rgba(124,111,239,.25)}
+.svc-name{font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+.svc-desc{font-size:.85rem;color:var(--muted);line-height:1.6;flex:1}
+.svc-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.25rem}
+.svc-delivery{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.svc-price{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text)}
+.svc-price small{font-size:.8rem;font-weight:400;color:var(--muted)}
+.svc-includes{display:flex;flex-wrap:wrap;gap:.35rem}
+.svc-tag{background:var(--bg3);border:.5px solid var(--border);border-radius:6px;font-size:.72rem;color:var(--muted);padding:.18rem .55rem}
+.order-btn{width:100%;padding:.75rem;border-radius:999px;border:none;background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;cursor:pointer;transition:all .2s;margin-top:.25rem}
+.order-btn:hover{background:var(--accent2);box-shadow:0 5px 18px rgba(124,111,239,.3)}
+.svc-card[data-cat].hidden{display:none}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:3rem}
+.how-card{background:var(--bg2);border:.5px solid var(--border);border-radius:16px;padding:1.5rem;position:relative}
+.how-num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--bg4);position:absolute;top:.75rem;right:1rem;line-height:1}
+.how-icon{font-size:1.5rem;margin-bottom:.75rem}
+.how-card h4{font-size:.95rem;font-weight:600;margin-bottom:.35rem}
+.how-card p{font-size:.82rem;color:var(--muted)}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
+.why-item{display:flex;gap:.9rem;align-items:flex-start;padding:1.25rem;background:var(--bg2);border:.5px solid var(--border);border-radius:14px}
+.why-icon{font-size:1.3rem;flex-shrink:0;margin-top:.1rem}
+.why-item h4{font-size:.92rem;font-weight:600;margin-bottom:.2rem}
+.why-item p{font-size:.8rem;color:var(--muted)}
+
+/* TRUST BAR */
+.trust-bar{background:var(--bg2);border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:1.5rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.trust-item{text-align:center}
+.trust-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700}
+.trust-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* FAQ */
+.faq-wrap{margin-top:2.5rem;display:flex;flex-direction:column;gap:.6rem}
+.faq-item{background:var(--bg2);border:.5px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;padding:1rem 1.4rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--accent2)}
+.faq-arr{transition:transform .25s;color:var(--muted);flex-shrink:0}
+.faq-item.open .faq-arr{transform:rotate(180deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-inner{padding:0 1.4rem 1rem;font-size:.86rem;color:var(--muted);line-height:1.7}
+.faq-item.open .faq-body{max-height:220px}
+
+/* CTA BANNER */
+.cta-banner{text-align:center;padding:6rem 1.5rem;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);background:radial-gradient(ellipse at center,rgba(124,111,239,.07) 0%,transparent 70%)}
+.cta-banner h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;margin-bottom:1rem}
+.cta-banner p{color:var(--muted);font-size:1rem;margin-bottom:2rem}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem 1.5rem;font-size:.8rem;color:var(--muted);border-top:.5px solid var(--border)}
+footer a{color:var(--accent2);text-decoration:none}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
+.overlay.on{display:flex}
+.modal{background:var(--bg3);border:.5px solid var(--border2);border-radius:22px;padding:2rem;width:100%;max-width:460px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-x{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;padding:.25rem}
+.modal-x:hover{color:var(--text)}
+.modal-svc-preview{display:flex;align-items:center;gap:.9rem;background:var(--bg4);border:.5px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.5rem}
+.modal-svc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.modal-svc-name{font-weight:600;font-size:.95rem}
+.modal-svc-price{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--accent2)}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.38rem;font-weight:500}
+.fg input,.fg select,.fg textarea{width:100%;padding:.7rem 1rem;border-radius:10px;background:var(--bg2);border:.5px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg select option{background:var(--bg3)}
+.fg textarea{resize:vertical;min-height:80px;line-height:1.6}
+.pay-btn{width:100%;padding:.9rem;border-radius:999px;border:none;background:var(--accent);color:#fff;font-family:'DM Sans',sans-serif;font-size:.98rem;font-weight:500;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.pay-btn:hover{background:var(--accent2);box-shadow:0 6px 22px rgba(124,111,239,.35)}
+.modal-note{font-size:.74rem;color:var(--muted);text-align:center;margin-top:.75rem}
+.modal h3{font-size:1.3rem;font-weight:700;margin-bottom:.35rem}
+.modal .sub{font-size:.85rem;color:var(--muted);margin-bottom:1.25rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg3);border:.5px solid var(--accent);color:var(--text);padding:.75rem 1.5rem;border-radius:999px;font-size:.86rem;z-index:300;transition:transform .3s;white-space:nowrap;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:640px){.nav-links{display:none}.services-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Profilo<span>Craft</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#services" class="nav-cta">Browse Services</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge"><span class="pulse"></span> AI-powered · Delivered to your inbox</div>
+  <h1>Every service a<br><span class="grad">college student needs.</span></h1>
+  <p class="hero-sub">Resume, portfolio, project reports, website projects, PPTs — built using AI, delivered fast, priced for students.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-p">Browse All Services ↓</a>
+    <a href="#how" class="btn-g">How it works</a>
+  </div>
+  <div class="hero-pills">
+    <div class="pill">💻 <span>CSE</span></div>
+    <div class="pill">⚡ <span>ECE / EEE</span></div>
+    <div class="pill">📊 <span>BBA / MBA</span></div>
+    <div class="pill">💰 <span>B.Com / CA</span></div>
+    <div class="pill">⚙️ <span>Mech / Civil</span></div>
+    <div class="pill">🎨 <span>Design / Arts</span></div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-num" style="color:var(--green)">24hr</div><div class="trust-label">Avg. Delivery</div></div>
+  <div class="trust-item"><div class="trust-num" style="color:var(--accent2)">₹149</div><div class="trust-label">Starts From</div></div>
+  <div class="trust-item"><div class="trust-num" style="color:var(--amber)">12+</div><div class="trust-label">Services</div></div>
+  <div class="trust-item"><div class="trust-num" style="color:var(--pink)">All</div><div class="trust-label">Branches</div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec" id="services">
+  <div class="sec-label">What we offer</div>
+  <h2 class="sec-title">Pick exactly what you need</h2>
+  <p class="sec-sub">No bundles, no subscriptions. Pay once for exactly the service you want.</p>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterCat('all',this)">All Services</button>
+    <button class="cat-tab" onclick="filterCat('profile',this)">📄 Profile & Resume</button>
+    <button class="cat-tab" onclick="filterCat('project',this)">🛠️ Projects</button>
+    <button class="cat-tab" onclick="filterCat('report',this)">📝 Reports & Docs</button>
+    <button class="cat-tab" onclick="filterCat('ppt',this)">🎞️ Presentations</button>
+    <button class="cat-tab" onclick="filterCat('web',this)">🌐 Websites</button>
+  </div>
+
+  <div class="services-grid" id="servicesGrid">
+
+    <!-- RESUME -->
+    <div class="svc-card" data-cat="profile">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(124,111,239,.12)">📄</div>
+        <div class="svc-badges"><span class="svc-badge badge-hot">🔥 HOT</span></div>
+      </div>
+      <div>
+        <div class="svc-name">ATS Resume</div>
+        <div class="svc-desc">Professional, ATS-optimised resume that passes automated screening. Written from scratch based on your details.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">PDF + Word file</span><span class="svc-tag">ATS optimised</span><span class="svc-tag">All branches</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 12 hours</div>
+        <div class="svc-price">₹199<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('ATS Resume','📄',199,'profile')">Order Now</button>
+    </div>
+
+    <!-- LINKEDIN -->
+    <div class="svc-card" data-cat="profile">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(34,211,238,.1)">💼</div>
+        <div class="svc-badges"><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">LinkedIn Profile Makeover</div>
+        <div class="svc-desc">Complete LinkedIn rewrite — headline, about section, skills, experience bullets. Optimised to appear in recruiter searches.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Headline</span><span class="svc-tag">About section</span><span class="svc-tag">Skills list</span><span class="svc-tag">All branches</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 12 hours</div>
+        <div class="svc-price">₹149<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('LinkedIn Profile Makeover','💼',149,'profile')">Order Now</button>
+    </div>
+
+    <!-- PORTFOLIO WEBSITE -->
+    <div class="svc-card" data-cat="profile web">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(244,114,182,.1)">🌐</div>
+        <div class="svc-badges"><span class="svc-badge badge-hot">🔥 HOT</span><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Personal Portfolio Website</div>
+        <div class="svc-desc">A live, deployed portfolio website with your bio, skills, projects and contact. Hosted free at yourname.vercel.app.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Live URL</span><span class="svc-tag">Mobile responsive</span><span class="svc-tag">Free hosting</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 36 hours</div>
+        <div class="svc-price">₹499<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Personal Portfolio Website','🌐',499,'web')">Order Now</button>
+    </div>
+
+    <!-- GITHUB PROFILE -->
+    <div class="svc-card" data-cat="profile project">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(255,255,255,.06)">🐙</div>
+        <div class="svc-badges"><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">GitHub Profile Setup</div>
+        <div class="svc-desc">Professional GitHub README, pinned repos with descriptions, contribution tips. Makes CSE/ECE students look senior.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Profile README</span><span class="svc-tag">Repo descriptions</span><span class="svc-tag">Skills badges</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 24 hours</div>
+        <div class="svc-price">₹249<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('GitHub Profile Setup','🐙',249,'project')">Order Now</button>
+    </div>
+
+    <!-- CSE WEBSITE PROJECT -->
+    <div class="svc-card" data-cat="project web">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(52,211,153,.1)">💻</div>
+        <div class="svc-badges"><span class="svc-badge badge-new">✦ NEW</span><span class="svc-badge badge-hot">🔥 HOT</span></div>
+      </div>
+      <div>
+        <div class="svc-name">CSE Mini Project Website</div>
+        <div class="svc-desc">Full working website project for your CSE submission — e-commerce, todo app, weather app, portfolio, blog, etc. With source code.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">HTML/CSS/JS</span><span class="svc-tag">Source code</span><span class="svc-tag">Documentation</span><span class="svc-tag">Deployed</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 48 hours</div>
+        <div class="svc-price">₹699<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('CSE Mini Project Website','💻',699,'project')">Order Now</button>
+    </div>
+
+    <!-- ECE PROJECT REPORT -->
+    <div class="svc-card" data-cat="project report">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(251,191,36,.1)">⚡</div>
+        <div class="svc-badges"><span class="svc-badge badge-new">✦ NEW</span></div>
+      </div>
+      <div>
+        <div class="svc-name">ECE / EEE Project Report</div>
+        <div class="svc-desc">Complete project report for ECE mini/major projects — abstract, circuit diagrams, working principle, code, conclusion. Word + PDF.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Word + PDF</span><span class="svc-tag">Circuit diagrams</span><span class="svc-tag">Abstract</span><span class="svc-tag">References</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 48 hours</div>
+        <div class="svc-price">₹599<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('ECE / EEE Project Report','⚡',599,'report')">Order Now</button>
+    </div>
+
+    <!-- WORD ASSIGNMENT -->
+    <div class="svc-card" data-cat="report">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(124,111,239,.12)">📝</div>
+        <div class="svc-badges"><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Assignment / Word Document</div>
+        <div class="svc-desc">Any assignment, case study, lab report or term paper written professionally in a formatted Word file ready to submit.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Formatted .docx</span><span class="svc-tag">Any subject</span><span class="svc-tag">Plagiarism-safe</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 12 hours</div>
+        <div class="svc-price">₹249<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Assignment / Word Document','📝',249,'report')">Order Now</button>
+    </div>
+
+    <!-- INTERNSHIP REPORT -->
+    <div class="svc-card" data-cat="report">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(34,211,238,.1)">📋</div>
+        <div class="svc-badges"><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Internship Report</div>
+        <div class="svc-desc">Full internship/industrial training report — company overview, work done, learnings, conclusion. University-format Word file.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Word + PDF</span><span class="svc-tag">University format</span><span class="svc-tag">Cover page</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 24 hours</div>
+        <div class="svc-price">₹349<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Internship Report','📋',349,'report')">Order Now</button>
+    </div>
+
+    <!-- PPT -->
+    <div class="svc-card" data-cat="ppt">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(244,114,182,.1)">🎞️</div>
+        <div class="svc-badges"><span class="svc-badge badge-hot">🔥 HOT</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Professional Presentation (PPT)</div>
+        <div class="svc-desc">Beautifully designed PowerPoint or Google Slides for seminars, viva, college projects or interviews. Up to 15 slides.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">.pptx file</span><span class="svc-tag">Up to 15 slides</span><span class="svc-tag">Speaker notes</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⚡ 24 hours</div>
+        <div class="svc-price">₹299<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Professional Presentation (PPT)','🎞️',299,'ppt')">Order Now</button>
+    </div>
+
+    <!-- RESEARCH PAPER -->
+    <div class="svc-card" data-cat="report">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(52,211,153,.1)">🔬</div>
+        <div class="svc-badges"><span class="svc-badge badge-new">✦ NEW</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Research Paper / Literature Review</div>
+        <div class="svc-desc">IEEE / APA format research paper or literature review on any technical topic. With citations and references included.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">IEEE / APA format</span><span class="svc-tag">Citations</span><span class="svc-tag">Word + PDF</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 48 hours</div>
+        <div class="svc-price">₹499<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Research Paper / Literature Review','🔬',499,'report')">Order Now</button>
+    </div>
+
+    <!-- FULL STACK PROJECT -->
+    <div class="svc-card" data-cat="project web">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(124,111,239,.12)">🚀</div>
+        <div class="svc-badges"><span class="svc-badge badge-new">✦ NEW</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Full Stack Web Project</div>
+        <div class="svc-desc">Complete full stack project with frontend + backend + database. Login, dashboard, CRUD operations. Perfect for major project submissions.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Frontend + Backend</span><span class="svc-tag">Database</span><span class="svc-tag">Source code</span><span class="svc-tag">Documentation</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 72 hours</div>
+        <div class="svc-price">₹1,499<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Full Stack Web Project','🚀',1499,'project')">Order Now</button>
+    </div>
+
+    <!-- BBA/BCOM CASE STUDY -->
+    <div class="svc-card" data-cat="report">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(251,191,36,.1)">📊</div>
+        <div class="svc-badges"><span class="svc-badge badge-ai">✦ AI</span></div>
+      </div>
+      <div>
+        <div class="svc-name">Case Study / Business Report</div>
+        <div class="svc-desc">Detailed business case study or report for BBA, MBA, B.Com students. SWOT, Porter's Five Forces, analysis — all included.</div>
+      </div>
+      <div class="svc-includes">
+        <span class="svc-tag">Word + PDF</span><span class="svc-tag">SWOT analysis</span><span class="svc-tag">Formatted</span>
+      </div>
+      <div class="svc-meta">
+        <div class="svc-delivery">⏱ 24 hours</div>
+        <div class="svc-price">₹349<small> one-time</small></div>
+      </div>
+      <button class="order-btn" onclick="openOrder('Case Study / Business Report','📊',349,'report')">Order Now</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sec" id="how">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">Simple as 1-2-3</h2>
+  <p class="sec-sub">No calls, no meetings. Everything done online.</p>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">01</div><div class="how-icon">🛒</div><h4>Pick your service</h4><p>Choose exactly what you need from our menu. Pay once via Razorpay — UPI, cards, wallets.</p></div>
+    <div class="how-card"><div class="how-num">02</div><div class="how-icon">📋</div><h4>Fill a quick form</h4><p>After payment you get a Google Form. Fill your details, topic, requirements — takes 5 mins.</p></div>
+    <div class="how-card"><div class="how-num">03</div><div class="how-icon">⚙️</div><h4>We build it</h4><p>We use AI tools to craft your deliverable professionally. Quality checked before sending.</p></div>
+    <div class="how-card"><div class="how-num">04</div><div class="how-icon">📬</div><h4>Delivered to email</h4><p>Get your files directly in your inbox within the promised time. Ready to submit or share.</p></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div class="sec">
+  <div class="sec-label">Why ProfiloCraft</div>
+  <h2 class="sec-title">The smarter choice for students</h2>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-icon">⚡</div><div><h4>Fast delivery</h4><p>Most services done in 12–48 hours. No waiting weeks.</p></div></div>
+    <div class="why-item"><div class="why-icon">💸</div><div><h4>Student pricing</h4><p>Honest prices — starting ₹149. No subscription traps.</p></div></div>
+    <div class="why-item"><div class="why-icon">🤖</div><div><h4>AI + human quality</h4><p>Built using the latest AI tools, then reviewed for quality.</p></div></div>
+    <div class="why-item"><div class="why-icon">🔒</div><div><h4>Safe payment</h4><p>Razorpay secured. UPI, cards, net banking all accepted.</p></div></div>
+    <div class="why-item"><div class="why-icon">📂</div><div><h4>All file formats</h4><p>PDF, Word, source code, live URL — whatever you need.</p></div></div>
+    <div class="why-item"><div class="why-icon">🎓</div><div><h4>All branches</h4><p>CSE, ECE, BBA, B.Com, Mech — we cover every stream.</p></div></div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec" id="faq">
+  <div class="sec-label">FAQ</div>
+  <h2 class="sec-title">Questions answered</h2>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">How do I share my requirements after paying? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Right after payment you'll receive a Google Form link on your email. Fill it with your details, topic, and any specific requirements. That's all we need to get started.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Is this plagiarism? Will my college know? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">All content is written fresh for you — not copied from anywhere. It's similar to hiring a tutor or using a writing service for reference. How you use the files is entirely up to you.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">What if I'm not satisfied with the delivery? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Email us at bansallhaygriv@gmail.com within 48 hours of delivery with your feedback. We'll revise the work to meet your requirements at no extra charge.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Can I order multiple services together? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Yes! You can place separate orders for each service. If you want a combo deal (e.g. resume + LinkedIn + portfolio), email us and we'll create a custom offer for you.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">How fast is delivery really? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">Delivery times shown are maximums. Most orders are completed faster. If you need something urgently, mention it in the form and we'll prioritise it.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Is my payment refundable? <span class="faq-arr">▾</span></button>
+      <div class="faq-body"><div class="faq-inner">If we are unable to deliver your order for any reason, you'll receive a full refund. We stand behind our service — if you're not happy after revision, we'll sort it out.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Need something built today?</h2>
+  <p>Browse our services and get your deliverable in your inbox — fast.</p>
+  <a href="#services" class="btn-p" style="font-size:1rem;padding:.9rem 2.25rem">See All Services →</a>
+</div>
+
+<footer>
+  <p>© 2025 ProfiloCraft · Built for Indian college students</p>
+  <p style="margin-top:.4rem">Questions? <a href="mailto:bansallhaygriv@gmail.com">bansallhaygriv@gmail.com</a></p>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <h3>Place Your Order</h3>
+    <p class="sub">Fill in your details — we'll send the delivery form after payment.</p>
+    <div class="modal-svc-preview">
+      <div class="modal-svc-icon" id="mIcon" style="background:rgba(124,111,239,.12)">📄</div>
+      <div style="flex:1">
+        <div class="modal-svc-name" id="mName">Service Name</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:.1rem">One-time payment</div>
+      </div>
+      <div class="modal-svc-price" id="mPrice">₹199</div>
+    </div>
+    <div class="fg"><label>Full Name</label><input type="text" id="mfname" placeholder="Your full name" /></div>
+    <div class="fg"><label>Email Address</label><input type="email" id="mfemail" placeholder="your@email.com" /></div>
+    <div class="fg"><label>Phone Number</label><input type="tel" id="mfphone" placeholder="10-digit mobile" maxlength="10" /></div>
+    <div class="fg"><label>Branch / Course</label>
+      <select id="mfbranch">
+        <option value="">Select your branch</option>
+        <option>CSE / IT</option><option>ECE / EEE</option><option>BBA / MBA</option>
+        <option>B.Com / CA</option><option>Mechanical / Civil</option><option>Design / Arts</option><option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label>College Name</label><input type="text" id="mfcollege" placeholder="e.g. Lovely Professional University" /></div>
+    <div class="fg"><label>Brief requirement (optional)</label><textarea id="mfreq" placeholder="Any specific topic, format, or details you want us to know..."></textarea></div>
+    <button class="pay-btn" onclick="pay()">Pay Securely — <span id="mBtnAmt">₹199</span> →</button>
+    <p class="modal-note">🔒 Secured by Razorpay · UPI / Debit / Credit / Wallets</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let activePlan={name:'',icon:'',amount:0,cat:''};
+
+function openOrder(name,icon,amount,cat){
+  activePlan={name,icon,amount,cat};
+  document.getElementById('mIcon').textContent=icon;
+  document.getElementById('mName').textContent=name;
+  document.getElementById('mPrice').textContent='₹'+amount.toLocaleString('en-IN');
+  document.getElementById('mBtnAmt').textContent='₹'+amount.toLocaleString('en-IN');
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),3500);
+}
+
+function pay(){
+  const name=document.getElementById('mfname').value.trim();
+  const email=document.getElementById('mfemail').value.trim();
+  const phone=document.getElementById('mfphone').value.trim();
+  const branch=document.getElementById('mfbranch').value;
+  const college=document.getElementById('mfcollege').value.trim();
+  if(!name){toast('Please enter your name');return;}
+  if(!email||!email.includes('@')){toast('Please enter a valid email');return;}
+  if(!phone||phone.length!==10){toast('Enter a valid 10-digit phone number');return;}
+  if(!branch){toast('Please select your branch');return;}
+  if(!college){toast('Please enter your college name');return;}
+
+  if(typeof Razorpay==='undefined'){toast('Payment gateway loading, please wait...');return;}
+
+  const options={
+    key:'YOUR_RAZORPAY_KEY_ID',
+    amount:activePlan.amount*100,
+    currency:'INR',
+    name:'ProfiloCraft',
+    description:activePlan.name,
+    prefill:{name,email,contact:phone},
+    notes:{service:activePlan.name,branch,college},
+    theme:{color:'#7c6fef'},
+    handler:function(res){
+      closeModal();
+      toast('✅ Payment successful! Check your email shortly.');
+      setTimeout(()=>{
+        alert('🎉 Order confirmed!\n\nService: '+activePlan.name+'\nPayment ID: '+res.razorpay_payment_id+'\n\nWe\'ll email a details form to '+email+' within 30 minutes. Fill it so we can start your order!');
+      },600);
+    },
+    modal:{ondismiss:function(){toast('Payment cancelled. Try again anytime.');}}
+  };
+  new Razorpay(options).open();
+}
+
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.svc-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat.includes(cat)){card.classList.remove('hidden');}
+    else{card.classList.add('hidden');}
+  });
+}
+
+function faq(btn){
+  const item=btn.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
